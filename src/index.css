@@ -1,0 +1,226 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    /* Fonts */
+    --font-sans: 'Inter Variable', sans-serif;
+    --font-mono: 'JetBrains Mono Variable', monospace;
+
+    /* Purple */
+    --color-purple: #660099;
+    --color-purple-dark: #461E5F;
+    --color-purple-light-10: #EFE5F4;
+    --color-purple-light-20: #E0CCEB;
+    --color-purple-light-50: #B280CC;
+    --color-purple-light-80: #8433AD;
+    --color-purple-light-90: #751AA3;
+
+    /* Green */
+    --color-green: #99CC33;
+    --color-green-dark: #225C3D;
+    --color-green-light-10: #EDF8E8;
+    --color-green-25: #D6EBAD;
+    --color-green-light-30: #91AE9E;
+
+    /* Blue */
+    --color-blue: #00ABDB;
+
+    /* Orange */
+    --color-orange: #FF9900;
+    --color-orange-25: #FFD699;
+    --color-orange-dark: #972A1D;
+    --color-orange-light-10: #FFEFE1;
+    --color-orange-light-40: #FFB84C;
+
+    /* Pink */
+    --color-pink: #EB3D7D;
+
+    /* Pepper */
+    --color-pepper: #CC1F59;
+    --color-pepper-dark: #B71D63;
+    --color-pepper-dark-80: #8F2052;
+    --color-pepper-light-10: #FCE4EF;
+    --color-pepper-light-30: #F7B1CB;
+    --color-pepper-light-40: #DB628B;
+
+    /* Grey */
+    --color-grey-1: #F6F6F6;
+    --color-grey-2: #EEEEEE;
+    --color-grey-3: #DDDDDD;
+    --color-grey-4: #8A8C90;
+    --color-grey-5: #666666;
+    --color-grey-6: #000000;
+
+    /* Base */
+    --color-white: #FFFFFF;
+
+    /* Dark Mode */
+    --color-dark-black: #191919;
+    --color-dark-grey: #242424;
+    --color-dark-grey-5: #6D7D88;
+    --color-dark-grey-6: #313235;
+}
+
+@theme inline {
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    --radius: 0.625rem;
+
+    /* Backgrounds */
+    --background: #FFFFFF;
+    --foreground: #000000;
+
+    /* Cards */
+    --card: #FFFFFF;
+    --card-foreground: #000000;
+
+    /* Popovers */
+    --popover: #FFFFFF;
+    --popover-foreground: #000000;
+
+    /* Primary - Purple */
+    --primary: #660099;
+    --primary-foreground: #FFFFFF;
+
+    /* Secondary - Green */
+    --secondary: #99CC33;
+    --secondary-foreground: #225C3D;
+
+    /* Muted */
+    --muted: #F6F6F6;
+    --muted-foreground: #666666;
+
+    /* Accent - Purple Light */
+    --accent: #EFE5F4;
+    --accent-foreground: #461E5F;
+
+    /* Destructive - Pepper */
+    --destructive: #CC1F59;
+
+    /* Borders & Inputs */
+    --border: #DDDDDD;
+    --input: #EEEEEE;
+    --ring: #660099;
+
+    /* Charts */
+    --chart-1: #660099;
+    --chart-2: #99CC33;
+    --chart-3: #00ABDB;
+    --chart-4: #FF9900;
+    --chart-5: #EB3D7D;
+
+    /* Sidebar */
+    --sidebar: #FFFFFF;
+    --sidebar-foreground: #000000;
+    --sidebar-primary: #660099;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #EFE5F4;
+    --sidebar-accent-foreground: #461E5F;
+    --sidebar-border: #DDDDDD;
+    --sidebar-ring: #660099;
+}
+
+.dark {
+    /* Backgrounds */
+    --background: #191919;
+    --foreground: #FFFFFF;
+
+    /* Cards */
+    --card: #242424;
+    --card-foreground: #FFFFFF;
+
+    /* Popovers */
+    --popover: #242424;
+    --popover-foreground: #FFFFFF;
+
+    /* Primary - Purple Light (melhor contraste no dark) */
+    --primary: #B280CC;
+    --primary-foreground: #191919;
+
+    /* Secondary - Green */
+    --secondary: #99CC33;
+    --secondary-foreground: #191919;
+
+    /* Muted */
+    --muted: #313235;
+    --muted-foreground: #6D7D88;
+
+    /* Accent */
+    --accent: #461E5F;
+    --accent-foreground: #EFE5F4;
+
+    /* Destructive - Pepper Light */
+    --destructive: #DB628B;
+
+    /* Borders & Inputs */
+    --border: #313235;
+    --input: #313235;
+    --ring: #B280CC;
+
+    /* Charts */
+    --chart-1: #B280CC;
+    --chart-2: #99CC33;
+    --chart-3: #00ABDB;
+    --chart-4: #FFB84C;
+    --chart-5: #F7B1CB;
+
+    /* Sidebar */
+    --sidebar: #242424;
+    --sidebar-foreground: #FFFFFF;
+    --sidebar-primary: #B280CC;
+    --sidebar-primary-foreground: #191919;
+    --sidebar-accent: #461E5F;
+    --sidebar-accent-foreground: #EFE5F4;
+    --sidebar-border: #313235;
+    --sidebar-ring: #B280CC;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground font-sans antialiased;
+    }
+    code, pre, kbd {
+        @apply font-mono;
+    }
+}
